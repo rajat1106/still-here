@@ -1,0 +1,364 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D69F420E51988CA2E8C93E2 /* SystemConditions.swift */ = {isa = PBXBuildFile; fileRef = 5C060D61FCEE7A01365B86EC /* SystemConditions.swift */; };
+		0D9026B9432F944C161777F3 /* IdleMonitor.swift */ = {isa = PBXBuildFile; fileRef = FAE6C55FA627F8616872FDA6 /* IdleMonitor.swift */; };
+		13DC87522654309C1CB354ED /* PowerAssertions.swift */ = {isa = PBXBuildFile; fileRef = 6B10D2EB860607C4840EF329 /* PowerAssertions.swift */; };
+		206B1A988269194728E99AAB /* PresenceView.swift */ = {isa = PBXBuildFile; fileRef = 9B78D4637F4E6102FD15DC2C /* PresenceView.swift */; };
+		30DA6F7C951428A24CC37F7F /* main.swift */ = {isa = PBXBuildFile; fileRef = C6B9DCC10A213F1B08050399 /* main.swift */; };
+		51B7F10EA5179D67B3ACFD72 /* PermissionManager.swift */ = {isa = PBXBuildFile; fileRef = CA25EA31E32EAA06C1F179EC /* PermissionManager.swift */; };
+		6C3F48A5FB45C9C844EEFC9A /* ActivityLog.swift */ = {isa = PBXBuildFile; fileRef = AF1348B9391EB9383A1B98C4 /* ActivityLog.swift */; };
+		6D46566D2AEDE4FFD514BD53 /* StatusDot.swift */ = {isa = PBXBuildFile; fileRef = 444C62D6807D3416C8F7ED1A /* StatusDot.swift */; };
+		7B6F6A9A51A889A4E078D904 /* Preferences.swift */ = {isa = PBXBuildFile; fileRef = 0746F587EFFB76BF86E2952E /* Preferences.swift */; };
+		7CD716FAFD831B633927023E /* Formatters.swift */ = {isa = PBXBuildFile; fileRef = 156AFBB6E483329103B3C6CE /* Formatters.swift */; };
+		9C0A11727039072D2207B590 /* PresenceEngine.swift */ = {isa = PBXBuildFile; fileRef = FD5F8814B20A86CECE69B0E9 /* PresenceEngine.swift */; };
+		BEA997A99AA50F0B19DEC5E1 /* OnboardingView.swift */ = {isa = PBXBuildFile; fileRef = 303B5290FE376D9C681CB941 /* OnboardingView.swift */; };
+		C6B056409E70CBDA167A6E01 /* SettingsView.swift */ = {isa = PBXBuildFile; fileRef = 1D2C33D8449FCCFA5607B98F /* SettingsView.swift */; };
+		D3458821BC00F5BBA43359E7 /* AppDelegate.swift */ = {isa = PBXBuildFile; fileRef = 3E40C9740FD87BC4EA8F83F8 /* AppDelegate.swift */; };
+		D7EC6E88330007EEF8CD3ED3 /* Theme.swift */ = {isa = PBXBuildFile; fileRef = DCB57A89FE0EEAD6E616CD51 /* Theme.swift */; };
+		DC990A51FA7D990A7390A33B /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = B8908DA46376E9D1AC03140E /* Assets.xcassets */; };
+		E476EF3156DAD293D8FC388E /* Notifier.swift */ = {isa = PBXBuildFile; fileRef = 97DD2C0371B3353E901D48B7 /* Notifier.swift */; };
+		FC7062D9CE9DF8CCDE870FDC /* InputNudger.swift */ = {isa = PBXBuildFile; fileRef = B102D158389A55B08CBF3A9B /* InputNudger.swift */; };
+		FE2FF79C2CF65D292048763C /* LoginItem.swift */ = {isa = PBXBuildFile; fileRef = EEDE0BA63809202DAE4F6D4C /* LoginItem.swift */; };
+		FED990E917F5CDCAEFA756BF /* ScheduleEvaluator.swift */ = {isa = PBXBuildFile; fileRef = F5B2B94E0351B9AFB6D4F2AA /* ScheduleEvaluator.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0746F587EFFB76BF86E2952E /* Preferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Preferences.swift"; path = "../Sources/StillHere/Core/Preferences.swift"; sourceTree = "<group>"; };
+		156AFBB6E483329103B3C6CE /* Formatters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Formatters.swift"; path = "../Sources/StillHere/Core/Formatters.swift"; sourceTree = "<group>"; };
+		1D2C33D8449FCCFA5607B98F /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "../Sources/StillHere/UI/SettingsView.swift"; sourceTree = "<group>"; };
+		303B5290FE376D9C681CB941 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingView.swift"; path = "../Sources/StillHere/UI/OnboardingView.swift"; sourceTree = "<group>"; };
+		38A007151ABE87CC01A5B6E9 /* Still Here.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Still Here.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E40C9740FD87BC4EA8F83F8 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppDelegate.swift"; path = "../Sources/StillHere/AppDelegate.swift"; sourceTree = "<group>"; };
+		444C62D6807D3416C8F7ED1A /* StatusDot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StatusDot.swift"; path = "../Sources/StillHere/UI/StatusDot.swift"; sourceTree = "<group>"; };
+		5C060D61FCEE7A01365B86EC /* SystemConditions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SystemConditions.swift"; path = "../Sources/StillHere/Core/SystemConditions.swift"; sourceTree = "<group>"; };
+		686FA85F867226E18FF9530D /* Info-Xcode.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info-Xcode.plist"; path = "../App/Info-Xcode.plist"; sourceTree = "<group>"; };
+		6B10D2EB860607C4840EF329 /* PowerAssertions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PowerAssertions.swift"; path = "../Sources/StillHere/Core/PowerAssertions.swift"; sourceTree = "<group>"; };
+		97DD2C0371B3353E901D48B7 /* Notifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Notifier.swift"; path = "../Sources/StillHere/Core/Notifier.swift"; sourceTree = "<group>"; };
+		9B78D4637F4E6102FD15DC2C /* PresenceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PresenceView.swift"; path = "../Sources/StillHere/UI/PresenceView.swift"; sourceTree = "<group>"; };
+		A0C46CBA7A6A48B4B2DFBE56 /* StillHere-DeveloperID.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "StillHere-DeveloperID.entitlements"; path = "../App/StillHere-DeveloperID.entitlements"; sourceTree = "<group>"; };
+		AF1348B9391EB9383A1B98C4 /* ActivityLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ActivityLog.swift"; path = "../Sources/StillHere/Core/ActivityLog.swift"; sourceTree = "<group>"; };
+		B102D158389A55B08CBF3A9B /* InputNudger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InputNudger.swift"; path = "../Sources/StillHere/Core/InputNudger.swift"; sourceTree = "<group>"; };
+		B8908DA46376E9D1AC03140E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "../App/Assets.xcassets"; sourceTree = "<group>"; };
+		BB7235BCC27B51D646E8E8D7 /* StillHere.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "StillHere.entitlements"; path = "../App/StillHere.entitlements"; sourceTree = "<group>"; };
+		C6B9DCC10A213F1B08050399 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "main.swift"; path = "../Sources/StillHere/main.swift"; sourceTree = "<group>"; };
+		CA25EA31E32EAA06C1F179EC /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PermissionManager.swift"; path = "../Sources/StillHere/Core/PermissionManager.swift"; sourceTree = "<group>"; };
+		DCB57A89FE0EEAD6E616CD51 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Theme.swift"; path = "../Sources/StillHere/UI/Theme.swift"; sourceTree = "<group>"; };
+		EEDE0BA63809202DAE4F6D4C /* LoginItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LoginItem.swift"; path = "../Sources/StillHere/Core/LoginItem.swift"; sourceTree = "<group>"; };
+		F5B2B94E0351B9AFB6D4F2AA /* ScheduleEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScheduleEvaluator.swift"; path = "../Sources/StillHere/Core/ScheduleEvaluator.swift"; sourceTree = "<group>"; };
+		FAE6C55FA627F8616872FDA6 /* IdleMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "IdleMonitor.swift"; path = "../Sources/StillHere/Core/IdleMonitor.swift"; sourceTree = "<group>"; };
+		FD5F8814B20A86CECE69B0E9 /* PresenceEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PresenceEngine.swift"; path = "../Sources/StillHere/Core/PresenceEngine.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		019BAB185F97B56993A7087D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C57C7B36F2883B1C0B078B53 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				AF1348B9391EB9383A1B98C4 /* ActivityLog.swift */,
+				156AFBB6E483329103B3C6CE /* Formatters.swift */,
+				FAE6C55FA627F8616872FDA6 /* IdleMonitor.swift */,
+				B102D158389A55B08CBF3A9B /* InputNudger.swift */,
+				EEDE0BA63809202DAE4F6D4C /* LoginItem.swift */,
+				97DD2C0371B3353E901D48B7 /* Notifier.swift */,
+				CA25EA31E32EAA06C1F179EC /* PermissionManager.swift */,
+				6B10D2EB860607C4840EF329 /* PowerAssertions.swift */,
+				0746F587EFFB76BF86E2952E /* Preferences.swift */,
+				FD5F8814B20A86CECE69B0E9 /* PresenceEngine.swift */,
+				F5B2B94E0351B9AFB6D4F2AA /* ScheduleEvaluator.swift */,
+				5C060D61FCEE7A01365B86EC /* SystemConditions.swift */,
+			);
+			name = "Core";
+			sourceTree = "<group>";
+		};
+		52B0CA5238A8880EC14961ED /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				B8908DA46376E9D1AC03140E /* Assets.xcassets */,
+			);
+			name = "Resources";
+			sourceTree = "<group>";
+		};
+		02FCC2F266886629C60EE991 /* StillHere */ = {
+			isa = PBXGroup;
+			children = (
+				3E40C9740FD87BC4EA8F83F8 /* AppDelegate.swift */,
+				C6B9DCC10A213F1B08050399 /* main.swift */,
+			);
+			name = "StillHere";
+			sourceTree = "<group>";
+		};
+		7B02807B9DBA03109B4BA972 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				686FA85F867226E18FF9530D /* Info-Xcode.plist */,
+				A0C46CBA7A6A48B4B2DFBE56 /* StillHere-DeveloperID.entitlements */,
+				BB7235BCC27B51D646E8E8D7 /* StillHere.entitlements */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		54F88E7451232007F8CA5F4A /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				303B5290FE376D9C681CB941 /* OnboardingView.swift */,
+				9B78D4637F4E6102FD15DC2C /* PresenceView.swift */,
+				1D2C33D8449FCCFA5607B98F /* SettingsView.swift */,
+				444C62D6807D3416C8F7ED1A /* StatusDot.swift */,
+				DCB57A89FE0EEAD6E616CD51 /* Theme.swift */,
+			);
+			name = "UI";
+			sourceTree = "<group>";
+		};
+		43931CF8D8FF624E4C75AE32 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				38A007151ABE87CC01A5B6E9 /* Still Here.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		0BE091DA3006EF7CF6F83C84 = {
+			isa = PBXGroup;
+			children = (
+				C57C7B36F2883B1C0B078B53 /* Core */,
+				52B0CA5238A8880EC14961ED /* Resources */,
+				02FCC2F266886629C60EE991 /* StillHere */,
+				7B02807B9DBA03109B4BA972 /* Supporting Files */,
+				54F88E7451232007F8CA5F4A /* UI */,
+				43931CF8D8FF624E4C75AE32 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0E8A3AD980EC179856012B7E /* Still Here */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F7A621F571C1C7F9EAAC4AB0;
+			buildPhases = (
+				C2511B36F0F0E810A9E46328 /* Sources */,
+				019BAB185F97B56993A7087D /* Frameworks */,
+				C2112B99FC6905E49DE55430 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Still Here";
+			productName = "Still Here";
+			productReference = 38A007151ABE87CC01A5B6E9 /* Still Here.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					0E8A3AD980EC179856012B7E = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 6547E55400B305CFB38A6528;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0BE091DA3006EF7CF6F83C84;
+			productRefGroup = 43931CF8D8FF624E4C75AE32 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				0E8A3AD980EC179856012B7E /* Still Here */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C2112B99FC6905E49DE55430 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DC990A51FA7D990A7390A33B /* Assets.xcassets */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C2511B36F0F0E810A9E46328 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D69F420E51988CA2E8C93E2 /* SystemConditions.swift */,
+				0D9026B9432F944C161777F3 /* IdleMonitor.swift */,
+				13DC87522654309C1CB354ED /* PowerAssertions.swift */,
+				206B1A988269194728E99AAB /* PresenceView.swift */,
+				30DA6F7C951428A24CC37F7F /* main.swift */,
+				51B7F10EA5179D67B3ACFD72 /* PermissionManager.swift */,
+				6C3F48A5FB45C9C844EEFC9A /* ActivityLog.swift */,
+				6D46566D2AEDE4FFD514BD53 /* StatusDot.swift */,
+				7B6F6A9A51A889A4E078D904 /* Preferences.swift */,
+				7CD716FAFD831B633927023E /* Formatters.swift */,
+				9C0A11727039072D2207B590 /* PresenceEngine.swift */,
+				BEA997A99AA50F0B19DEC5E1 /* OnboardingView.swift */,
+				C6B056409E70CBDA167A6E01 /* SettingsView.swift */,
+				D3458821BC00F5BBA43359E7 /* AppDelegate.swift */,
+				D7EC6E88330007EEF8CD3ED3 /* Theme.swift */,
+				E476EF3156DAD293D8FC388E /* Notifier.swift */,
+				FC7062D9CE9DF8CCDE870FDC /* InputNudger.swift */,
+				FE2FF79C2CF65D292048763C /* LoginItem.swift */,
+				FED990E917F5CDCAEFA756BF /* ScheduleEvaluator.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		26FB69EF476AA4F91986D5BE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		12675666F603A13707CBBF64 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ARCHS = "$(ARCHS_STANDARD)";
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		3EED4B3EBCF319F7CCEE87B3 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "../App/StillHere.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "../App/Info-Xcode.plist";
+				INSTALL_PATH = "$(LOCAL_APPS_DIR)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rajatharne.stillhere;
+				PRODUCT_NAME = "Still Here";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Debug;
+		};
+		43DCE58A7FDA8870F8A209D8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = "../App/StillHere.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_FILE = "../App/Info-Xcode.plist";
+				INSTALL_PATH = "$(LOCAL_APPS_DIR)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.rajatharne.stillhere;
+				PRODUCT_NAME = "Still Here";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6547E55400B305CFB38A6528 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				26FB69EF476AA4F91986D5BE /* Debug */,
+				12675666F603A13707CBBF64 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F7A621F571C1C7F9EAAC4AB0 = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3EED4B3EBCF319F7CCEE87B3 /* Debug */,
+				43DCE58A7FDA8870F8A209D8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}
