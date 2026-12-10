@@ -18,7 +18,14 @@
 
 <section class="band" style="text-align:center">
   <h1 style="font-size:clamp(38px,6vw,62px);letter-spacing:-.04em">Bought. Thank you.</h1>
-  <p class="lede">Your licence key is on its way to the email you used at checkout. It usually lands within a minute.</p>
+  <p class="lede" data-lede>Your licence key is on its way to the email you used at checkout. It usually lands within a minute.</p>
+
+  <div class="keybox" data-keybox hidden>
+    <span class="readout-label">Your licence key</span>
+    <code data-key></code>
+    <button class="btn btn-sm" type="button" data-copy>Copy</button>
+    <p class="keybox-note">A copy is in your inbox too, so you won't lose it.</p>
+  </div>
 
   <div class="cta-row">
     <a class="btn btn-lg" href="#" data-download>
@@ -51,7 +58,7 @@
 <footer class="foot">
   <div class="foot-links">
     <a href="../">Home</a>
-    <a href="../privacy">Privacy</a>
+    <a href="../privacy">Privacy</a><a href="../terms#refunds">Refunds</a>
     <a href="../terms">Terms</a>
     <a href="#" data-repo>Source</a>
   </div>
@@ -63,6 +70,27 @@
   document.querySelectorAll("[data-download]").forEach(e => e.href = c.downloadUrl || "#");
   document.querySelectorAll("[data-repo]").forEach(e => e.href = c.repoUrl || "#");
   document.querySelectorAll("[data-mail]").forEach(e => e.href = "mailto:" + (c.supportEmail || ""));
+
+  // Dodo appends license_key (plus payment_id, status and email) to the
+  // redirect_url it sends buyers back to, so show the key here rather than
+  // making someone go hunting in their inbox before they can start.
+  const key = new URLSearchParams(location.search).get("license_key");
+  if (key) {
+    document.querySelector("[data-key]").textContent = key;
+    document.querySelector("[data-keybox]").hidden = false;
+    document.querySelector("[data-lede]").textContent =
+      "Here is your licence key. Paste it into Still Here when it asks.";
+
+    document.querySelector("[data-copy]").addEventListener("click", async (e) => {
+      try {
+        await navigator.clipboard.writeText(key);
+        e.target.textContent = "Copied";
+        setTimeout(() => (e.target.textContent = "Copy"), 2000);
+      } catch {
+        e.target.textContent = "Press \u2318C";
+      }
+    });
+  }
 </script>
 </body>
 </html>
