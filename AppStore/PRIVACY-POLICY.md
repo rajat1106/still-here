@@ -6,7 +6,10 @@ Still Here does not collect any data about you.
 
 ## What we collect
 
-Nothing. Still Here has no accounts, no servers, and no networking code. It
+Your licence key, when you activate Still Here and about once a week after
+that, to Dodo Payments so the licence can be verified. Dodo is the payment
+processor; their privacy policy covers that data. Nothing else leaves your Mac.
+Still Here has no accounts of its own and no servers of its own. It
 cannot send data anywhere because there is no code in it capable of doing so.
 
 ## What stays on your Mac

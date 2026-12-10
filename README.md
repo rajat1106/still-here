@@ -109,7 +109,11 @@ is already built in to answer it.
 
 ## Privacy
 
-There is no networking code in this app. It reads how many seconds ago you last
+The only thing this app ever sends is your licence key, once when you activate
+and roughly once a week after that, to Dodo Payments' licence endpoint. There is
+no analytics, no crash reporting, no account, and no telemetry of any kind.
+
+Apart from that, it reads how many seconds ago you last
 touched an input device, your battery level, and whether your screen is locked.
 It stores a per-day second count on your Mac for 30 days. That is everything.
 

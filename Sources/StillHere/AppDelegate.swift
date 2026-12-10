@@ -10,22 +10,70 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var popover: NSPopover!
     private var settingsWindow: NSWindow?
     private var onboardingWindow: NSWindow?
+    private var licenseWindow: NSWindow?
     private var eventMonitor: Any?
     private var bag = Set<AnyCancellable>()
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         engine = PresenceEngine()
+        engine.isLicensed = { [weak self] in self?.engine.license.isActive ?? false }
         Notifier.prepare()
 
         buildStatusItem()
         buildPopover()
         observeEngine()
 
+        NotificationCenter.default.addObserver(
+            forName: .stillHereNeedsLicense, object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.showLicense() }
+        }
+
+        // Re-check quietly in the background; never block launch on the network.
+        Task { await engine.license.refreshIfDue() }
+
+        guard engine.license.isActive else {
+            showLicense()
+            return
+        }
+
         if engine.preferences.hasCompletedOnboarding {
             if engine.preferences.startOnLaunch { engine.start() }
         } else {
             showOnboarding()
         }
+    }
+
+    @MainActor
+    func showLicense() {
+        popover?.performClose(nil)
+        if let window = licenseWindow {
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate(ignoringOtherApps: true)
+            return
+        }
+        let window = Self.makeWindow(
+            title: "Still Here",
+            content: LicenseView(license: engine.license, onActivated: { [weak self] in
+                self?.finishLicensing()
+            }),
+            size: NSSize(width: 520, height: 460)
+        )
+        window.delegate = WindowCloser.shared
+        WindowCloser.shared.onClose[ObjectIdentifier(window)] = { [weak self] in
+            self?.licenseWindow = nil
+        }
+        licenseWindow = window
+        window.center()
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    @MainActor
+    private func finishLicensing() {
+        licenseWindow?.close()
+        licenseWindow = nil
+        if !engine.preferences.hasCompletedOnboarding { showOnboarding() }
     }
 
     func applicationWillTerminate(_ notification: Notification) {

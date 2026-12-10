@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Here — keep your status light green on macOS</title>
+<meta name="description" content="Your status flips to away the second you stop typing. Still Here keeps your Mac reading as active while you think, read, or step away. One-time purchase, open source, nothing leaves your Mac.">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="Still Here — beat the dot">
+<meta property="og:description" content="The little green dot turns idle the second you step away. Still Here keeps it honest.">
+<meta property="og:image" content="https://stillhere.app/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+</head>
+<body>
+
+<div class="bar">
+  <a href="#pricing">
+    <strong>Launch offer · 50% off</strong>
+    <span class="bar-price" data-price></span> once
+    <s data-full-price></s>
+  </a>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span>Still Here<em>.</em></span>
+  </a>
+  <nav>
+    <a href="#demo">The demo</a>
+    <a href="#how">How it works</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#source">Source</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+  <a class="btn btn-sm" href="#pricing" data-checkout>Get it</a>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <h1>Beat the dot.</h1>
+  <p class="lede">
+    Your status light says <em>away</em> the moment you stop typing. Not away from your
+    desk — away from your <em>keyboard</em>. It cannot tell the difference between
+    slacking off and reading a forty-page spec, and everyone who glances at it
+    assumes the worse one.
+  </p>
+  <div class="cta-row">
+    <a class="btn btn-lg" href="#pricing" data-checkout>
+      <span>Get it for <b data-price></b></span>
+      <small>Lifetime licence</small>
+    </a>
+    <div class="cta-note">
+      <span data-notarized hidden>Signed and notarized by Apple</span>
+      <span>macOS 13 or later · Apple silicon and Intel</span>
+      <span>Open source — read every line before you pay</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THE DEMO ============ -->
+<section id="demo" class="demo-section">
+  <h2>Watch the clock your team is reading.</h2>
+  <p class="section-sub">
+    Chat apps decide you are away from one number: how many seconds ago you last
+    touched the keyboard or trackpad. Here is that number, live, on two Macs that
+    are both sitting untouched right now.
+  </p>
+
+  <div class="race">
+
+    <!-- WITHOUT -->
+    <article class="panel panel-off" data-panel="off">
+      <header class="panel-head">
+        <span class="tag">Without Still Here</span>
+      </header>
+
+      <div class="dial-wrap">
+        <svg class="dial" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="dial-track" cx="60" cy="60" r="50"></circle>
+          <circle class="dial-arc" cx="60" cy="60" r="50"></circle>
+          <circle class="dial-core" cx="60" cy="60" r="21"></circle>
+        </svg>
+      </div>
+
+      <div class="readout">
+        <div class="readout-label">Idle for</div>
+        <div class="readout-clock" data-clock>0:00</div>
+      </div>
+
+      <div class="chat">
+        <div class="chat-row">
+          <span class="avatar"><i class="presence" data-presence></i></span>
+          <span class="chat-name">You</span>
+          <span class="chat-status" data-status>Active</span>
+        </div>
+        <p class="chat-note" data-note>Everything looks fine.</p>
+      </div>
+    </article>
+
+    <!-- WITH -->
+    <article class="panel panel-on" data-panel="on">
+      <header class="panel-head">
+        <span class="tag tag-live">With Still Here</span>
+      </header>
+
+      <div class="dial-wrap">
+        <svg class="dial" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="dial-track" cx="60" cy="60" r="50"></circle>
+          <circle class="dial-arc" cx="60" cy="60" r="50"></circle>
+          <circle class="dial-core" cx="60" cy="60" r="21"></circle>
+        </svg>
+        <span class="nudge-flash" data-flash>nudge</span>
+      </div>
+
+      <div class="readout">
+        <div class="readout-label">Idle for</div>
+        <div class="readout-clock" data-clock>0:00</div>
+      </div>
+
+      <div class="chat">
+        <div class="chat-row">
+          <span class="avatar"><i class="presence" data-presence></i></span>
+          <span class="chat-name">You</span>
+          <span class="chat-status" data-status>Active</span>
+        </div>
+        <p class="chat-note" data-note>Held for <b data-held>0s</b> · <b data-nudges>0 nudges</b></p>
+      </div>
+    </article>
+  </div>
+
+  <p class="demo-foot">
+    Both Macs are equally untouched. Only one of them is telling the truth about
+    that, and it is not the one on the left.
+    <button class="link-btn" data-restart>Replay</button>
+  </p>
+</section>
+
+<!-- ============ HOW ============ -->
+<section id="how" class="band">
+  <h2>Three ways to hold.</h2>
+  <p class="section-sub">
+    Every one of them uses documented macOS APIs. Nothing is hidden from you or
+    from the system.
+  </p>
+
+  <div class="cards">
+    <article class="card">
+      <h3>Ghost Cursor</h3>
+      <p>
+        Moves the pointer one pixel and puts it straight back in the same run
+        loop. You will never see it move.
+      </p>
+      <p class="proof">Measured: 65.1s idle → 0.29s, cursor returned to the same pixel.</p>
+    </article>
+    <article class="card">
+      <h3>Phantom Key</h3>
+      <p>
+        Taps F15 — a key macOS still recognises but Apple stopped putting on
+        keyboards decades ago. Nothing can press it by accident.
+      </p>
+      <p class="proof">Measured: 38.2s idle → 0.29s.</p>
+    </article>
+    <article class="card">
+      <h3>Awake Only</h3>
+      <p>
+        No synthetic input at all. Keeps your display and Mac awake with the same
+        power assertions <code>caffeinate</code> uses.
+      </p>
+      <p class="proof tag-free">Needs no permissions whatsoever.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ GUARDRAILS ============ -->
+<section class="band band-alt">
+ <div class="wrap">
+  <h2>It knows when to stand down.</h2>
+  <p class="section-sub">
+    Still Here is deliberately hard to leave running by accident.
+  </p>
+  <ul class="guards">
+    <li><b>It waits for real stillness.</b> Nothing happens until you have genuinely stopped for 30 seconds, so it never fights your cursor mid-sentence.</li>
+    <li><b>Locked screen, hands off.</b> The moment you lock your Mac it stops.</li>
+    <li><b>Battery floor.</b> Set a percentage. Below it, Still Here steps back so you keep the charge.</li>
+    <li><b>Unplugged, optional.</b> It can sit out entirely whenever the Mac is on battery.</li>
+    <li><b>Timed sessions.</b> Fifteen minutes, an hour, or until you stop it.</li>
+    <li><b>A schedule.</b> Starts at nine, stops at five, leaves your Mac alone the rest of the day.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section id="privacy" class="band">
+  <h2>It reads one number. That is all.</h2>
+  <div class="cards">
+    <article class="card">
+      <h3>No telemetry, ever</h3>
+      <p>No analytics, no crash reporting, no advertising SDKs, no account. The app phones home exactly once — to check your licence — and never again.</p>
+    </article>
+    <article class="card">
+      <h3>It cannot read you</h3>
+      <p>Not your keystrokes, not your screen, not your files, not which apps you use. Only how many seconds ago the last input happened — a number with no content in it.</p>
+    </article>
+    <article class="card">
+      <h3>Your history stays put</h3>
+      <p>A per-day count of seconds held, kept 30 days, on your Mac. No sync, no backup to anything you do not control. Delete the app and it is gone.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ OPEN SOURCE ============ -->
+<section id="source" class="band band-alt">
+ <div class="wrap">
+  <h2>Don't take my word for any of that.</h2>
+  <p class="section-sub">
+    Still Here is open source. Every claim on this page is checkable against the
+    code before you spend anything — which is the entire reason it is open.
+  </p>
+  <div class="cards">
+    <article class="card">
+      <h3>Read the engine</h3>
+      <p>The whole thing is about 3,200 lines of Swift. The part that matters is one file.</p>
+      <a class="card-link" href="#" data-repo-src>Sources/StillHere/Core →</a>
+    </article>
+    <article class="card">
+      <h3>Build it yourself</h3>
+      <p>Clone it and run one script. If you would rather spend an afternoon than <span data-price></span>, that is a completely legitimate choice.</p>
+      <a class="card-link" href="#" data-repo>The repository →</a>
+    </article>
+    <article class="card">
+      <h3>So why pay?</h3>
+      <p>For a signed, notarized, ready-to-run build, automatic updates, and to keep the thing maintained. You are buying the convenience and the upkeep, not the secret.</p>
+    </article>
+  </div>
+ </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section id="pricing" class="pricing">
+  <h2>Pay once. Yours forever.</h2>
+
+  <div class="price-card">
+    <div class="price-head">
+      <span class="price-now" data-price></span>
+      <span class="price-was">normally <s data-full-price></s></span>
+    </div>
+    <p class="price-kicker">Launch offer — 50% off</p>
+
+    <ul class="price-list">
+      <li>A lifetime licence. No subscription, no renewal, no account.</li>
+      <li>Every future update to version 1.</li>
+      <li>Works on one Mac. Moving to a new one takes two clicks.</li>
+      <li>Price includes VAT and sales tax wherever you are.</li>
+      <li>Refund within 14 days, no questions, just email.</li>
+    </ul>
+
+    <a class="btn btn-lg btn-block" href="#" data-checkout>
+      <span>Get Still Here for <b data-price></b></span>
+    </a>
+    <p class="price-foot">
+      Already bought it? <a href="#faq-activate">Activating your licence</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" class="band">
+  <h2>Questions people actually ask.</h2>
+
+  <div class="faq">
+    <details id="faq-activate">
+      <summary>How do I get the app after paying?</summary>
+      <p>
+        Checkout hands you a download link straight away, and emails you the same
+        link along with your licence key. Open the app, paste the key, done.
+        Activating needs the internet once; after that it works offline.
+      </p>
+    </details>
+    <details>
+      <summary>Is this a mouse jiggler?</summary>
+      <p>
+        That is one of the three modes, and the most reliable one — but a jiggler
+        wiggles your cursor every few seconds whether you are working or not.
+        Still Here waits until you have genuinely stopped, moves exactly one pixel,
+        and puts the cursor back where it was. It also knows to stop when your
+        screen is locked or your battery is low, which a jiggler does not.
+      </p>
+    </details>
+    <details>
+      <summary>Will my employer be able to tell?</summary>
+      <p>
+        Being straight with you: an ordinary status indicator reads the system idle
+        clock, which is exactly what Still Here resets, so it sees you as active.
+        Dedicated monitoring software that screenshots your display, logs
+        keystrokes, or tracks which app is in front is a different thing entirely,
+        and Still Here does not interfere with it. If your employer runs that,
+        this app will not hide anything from them — and you should assume it won't.
+      </p>
+    </details>
+    <details>
+      <summary>Can I use it on more than one Mac?</summary>
+      <p>
+        One licence covers one Mac. If you replace your Mac, open Settings and
+        choose <em>Deactivate this Mac</em>, then paste the same key on the new
+        one. Lost or stolen machine, email me and I will free it up.
+      </p>
+    </details>
+    <details>
+      <summary>If it is open source, why am I paying?</summary>
+      <p>
+        You are paying for a build that is signed, notarized, and runs the moment
+        you double-click it, plus updates and someone to email when it breaks. The
+        source is there so you can verify what it does rather than trust me. If
+        you would rather compile it yourself, the instructions are in the
+        repository and that is genuinely fine.
+      </p>
+    </details>
+    <details>
+      <summary>Does it need scary permissions?</summary>
+      <p>
+        Two of the three modes ask for macOS Accessibility, because that is what
+        the system requires to register activity. It is used for one thing: posting
+        a single tiny input event. It does not watch your input and does not inspect
+        other apps. The third mode, Awake Only, needs nothing at all.
+      </p>
+    </details>
+    <details>
+      <summary>Does it drain my battery?</summary>
+      <p>
+        The app itself is idle almost all the time — it wakes once a second to read
+        one number. Keeping your <em>display</em> awake is what costs power, and
+        that is a setting you control. There is also a battery floor that stops
+        everything below a percentage you choose.
+      </p>
+    </details>
+    <details>
+      <summary>What happens when version 2 comes out?</summary>
+      <p>
+        Every version 1 update is included. If there is ever a version 2 big enough
+        to charge for, your licence keeps working on version 1 forever and you will
+        get an upgrade price, not full price.
+      </p>
+    </details>
+  </div>
+</section>
+
+<section class="closer">
+  <h2>Stop losing arguments to a dot.</h2>
+  <a class="btn btn-lg" href="#" data-checkout>
+    <span>Get it for <b data-price></b></span>
+    <small>One-time · lifetime licence</small>
+  </a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <span class="brand-dot"></span> Still Here<em>.</em>
+    <p>For everyone who has ever been judged by a status light.</p>
+  </div>
+  <div class="foot-links">
+    <a href="#" data-repo>Source</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">FAQ</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="terms.html">Terms</a>
+    <a href="#" data-mail>Email</a>
+  </div>
+  <p class="foot-legal">© 2026 Rajat Harne. Made because the dot was wrong.</p>
+</footer>
+
+<script src="demo.js"></script>
+</body>
+</html>

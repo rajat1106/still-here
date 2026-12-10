@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terms — Still Here</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span>Still Here<em>.</em></span>
+  </a>
+</header>
+<section class="band"><div class="prose">
+<h1>Terms</h1>
+<p class="updated">Last updated 10 December 2026</p>
+
+<h2>What you are buying</h2>
+<p>A lifetime licence to run Still Here on <strong>one Mac</strong>, with updates included. It is a one-time purchase. There is no subscription and no renewal.</p>
+<p>If you replace your Mac, open Settings and choose <strong>Deactivate this Mac</strong>. That frees the licence and you can activate the new one with the same key. If you lose access to the old machine before deactivating, <a href="#" data-mail>email me</a> and I'll free it.</p>
+
+<h2>Sharing it</h2>
+<p>The licence is for you. Please don't post your key publicly or pass it around — it only works on one Mac at a time anyway, so sharing it mostly just locks you out of your own copy.</p>
+<p>The <em>source code</em> is a separate matter: it is public, and you are welcome to read it, build it, and learn from it under its licence. What you are paying for is a signed, notarized, ready-to-run build and its upkeep.</p>
+
+<h2>Refunds</h2>
+<p>If Still Here doesn't do what you expected, email me within <strong>14 days</strong> and I'll refund you in full. You don't have to explain yourself, and you don't have to prove you deleted it.</p>
+
+<h2>What it is not</h2>
+<p>Still Here keeps a status light from saying you've left your desk. That's all it does. It is not a way to fake hours you haven't worked, and it won't make anyone think you're at your desk when you're not there at all — it holds a dot, not a timesheet.</p>
+<p>Whether running it is acceptable where you work is between you and your employer. Some workplaces have policies about this. Please check yours.</p>
+
+<h2>No warranty</h2>
+<p>Still Here is provided as it is. I've tested it carefully and I use it myself, but I can't promise it will suit every setup, work with every chat app, or survive every macOS update unchanged. My liability is limited to what you paid.</p>
+
+<h2>Changes</h2>
+<p>If these terms change, the date at the top changes with them. Changes don't apply retroactively to a licence you already bought.</p>
+
+<h2>Contact</h2>
+<p><a href="#" data-mail>Email me</a>.</p>
+</div></section>
+<footer class="foot">
+  <div class="foot-links">
+    <a href="./">Home</a><a href="privacy">Privacy</a><a href="terms">Terms</a><a href="#" data-repo>Source</a>
+  </div>
+  <p class="foot-legal">Still Here · a one-time purchase, not a subscription.</p>
+</footer>
+<script src="config.js"></script>
+<script>
+  const c = window.STILL_HERE || {};
+  document.querySelectorAll("[data-repo]").forEach(e => e.href = c.repoUrl || "#");
+  document.querySelectorAll("[data-mail]").forEach(e => e.href = "mailto:" + (c.supportEmail || ""));
+</script>
+</body>
+</html>

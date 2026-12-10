@@ -2,9 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Mac App Store build. Still Here reads no files, opens no network
-	     connections, and needs no temporary exceptions. -->
+	<!-- Mac App Store build. Still Here reads no files and needs no temporary
+	     exceptions. The one outgoing connection it makes is the licence check
+	     against Dodo Payments. -->
 	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
 	<true/>
 </dict>
 </plist>

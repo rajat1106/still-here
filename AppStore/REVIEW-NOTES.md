@@ -50,7 +50,8 @@ The permission is explained in plain language during onboarding before it
 is requested.
 
 PRIVACY
-The app contains no networking code of any kind. It collects nothing,
+The app's only network use is licence activation and validation against Dodo
+Payments (the payment processor). It collects nothing,
 transmits nothing, and has no analytics or crash-reporting SDK. The only
 persisted data is a per-day count of seconds in UserDefaults, on device.
 
