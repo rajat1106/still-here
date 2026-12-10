@@ -154,10 +154,6 @@ private struct GuardrailSettings: View {
                 }
             }
 
-            SettingsSection("Licence") {
-                LicenseSettingsRow(license: engine.license)
-            }
-
             SettingsSection("Startup") {
                 ToggleRow("Launch Still Here at login",
                           detail: "Adds it to Login Items. You can revoke this in System Settings at any time.",
@@ -336,8 +332,7 @@ private struct AboutPane: View {
 
                 SettingsSection("What leaves this Mac") {
                     VStack(alignment: .leading, spacing: 8) {
-                        BulletRow("Your licence key, when you activate and about once a week after that. Nothing else is ever sent.")
-                        BulletRow("No analytics, no crash reporting, no account, no advertising SDKs.")
+                        BulletRow("Nothing. Still Here contains no networking code at all.")
                         BulletRow("It does not read your keystrokes, your screen, or which apps you use.")
                         BulletRow("The only thing it reads is how many seconds ago the last input happened.")
                         BulletRow("Your session history is a per-day second count stored on this Mac.")

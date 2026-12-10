@@ -8,12 +8,11 @@
 
 That is the entire questionnaire. Selecting *No* is accurate and verifiable:
 
-- The only network call in the binary is licence activation and validation
-  against Dodo Payments. It sends the licence key and this Mac's name, and
-  nothing else. There is no analytics, crash reporting, or third-party SDK.
+- The binary links no networking framework and contains no URLSession, socket,
+  or third-party SDK code. `nm` on the built binary shows no network symbols.
 - There is no analytics, no crash reporter, no attribution SDK, no ad SDK.
 - The App Store build is sandboxed with only `com.apple.security.app-sandbox` —
-  it holds only the outgoing-connection entitlement that licence checks need.
+  it holds no network entitlement, so it could not transmit even if it tried.
 
 ## What the app stores, and where
 

@@ -10,13 +10,16 @@
   /* ---------- config into the page ---------- */
   const set = (sel, fn) => document.querySelectorAll(sel).forEach(fn);
 
-  set("[data-price]",      el => (el.textContent = cfg.price || "$7.50"));
-  set("[data-full-price]", el => (el.textContent = cfg.fullPrice || "$15"));
-  set("[data-checkout]",   el => (el.href = cfg.checkoutUrl || "#pricing"));
-  set("[data-repo]",       el => (el.href = cfg.repoUrl || "#"));
-  set("[data-repo-src]",   el => (el.href = (cfg.repoUrl || "") + "/tree/main/Sources/StillHere/Core"));
-  set("[data-mail]",       el => (el.href = "mailto:" + (cfg.supportEmail || "")));
-  if (cfg.notarized) set("[data-notarized]", el => el.removeAttribute("hidden"));
+  const repo = cfg.repoUrl || "";
+  set("[data-repo]",     el => (el.href = repo));
+  set("[data-repo-src]", el => (el.href = repo + "/tree/main/Sources/StillHere/Core"));
+  set("[data-license]",  el => (el.href = repo + "/blob/main/LICENSE"));
+  set("[data-mail]",     el => (el.href = "mailto:" + (cfg.supportEmail || "")));
+  set("[data-clone]",    el => {
+    const name = repo.split("/").pop() || "still-here";
+    // One line per command — chained with && it overflowed into a scrollbar.
+    el.textContent = `git clone ${repo}.git\ncd ${name}\n./Scripts/build_app.sh`;
+  });
 
   /* ---------- the simulation ---------- */
 

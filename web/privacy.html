@@ -21,14 +21,13 @@
 <p>Still Here is a menu-bar utility that keeps your Mac reading as active. This page says exactly what it does and does not do with your data. It is short because there is very little to say.</p>
 
 <h2>What leaves your Mac</h2>
-<p><strong>Your licence key.</strong> Once when you activate, and roughly once a week after that, Still Here sends your licence key and this Mac's name to Dodo Payments, who issued the key, so it can be checked. That is the only network request the app ever makes.</p>
-<p>That's the whole list. No analytics, no crash reporting, no telemetry, no account, no advertising or tracking SDKs of any kind.</p>
+<p><strong>Nothing.</strong> Still Here makes no network requests at all. The built binary doesn't even link a networking framework — you can check that yourself with <code>otool -L</code> on the app you built.</p>
+<p>No analytics, no crash reporting, no telemetry, no account, no update checks, no advertising or tracking SDKs of any kind.</p>
 
 <h2>What stays on your Mac</h2>
 <ul>
   <li>Your settings and schedule.</li>
   <li>A per-day count of seconds held, kept for 30 days so the app can show you a history. It is a number per day, nothing more.</li>
-  <li>Your licence key, stored in the macOS Keychain.</li>
 </ul>
 <p>Deleting the app removes all of it.</p>
 
@@ -36,9 +35,6 @@
 <p>Still Here reads one number from macOS: <strong>how many seconds ago the last input happened</strong>. That is the same number your chat app reads to decide you are away.</p>
 <p>It does not read your keystrokes, your clipboard, your screen, your files, your browsing, or which apps you are running. The Accessibility permission macOS asks for lets it <em>send</em> a cursor move or a key press. It does not use that permission to observe anything.</p>
 <p>You do not have to take my word for it. <a href="#" data-repo>The source is public</a>.</p>
-
-<h2>Payments</h2>
-<p>Checkout is handled entirely by <a href="https://dodopayments.com">Dodo Payments</a>, who act as merchant of record. Your card details go to them and never touch this site or the app. Their privacy policy governs the email address and payment data you give them at checkout.</p>
 
 <h2>This website</h2>
 <p>No cookies, no analytics, no trackers. The demo on the home page runs entirely in your browser and sends nothing anywhere.</p>
@@ -48,7 +44,7 @@
 </div></section>
 <footer class="foot">
   <div class="foot-links">
-    <a href="./">Home</a><a href="privacy">Privacy</a><a href="terms#refunds">Refunds</a><a href="terms">Terms</a><a href="#" data-repo>Source</a>
+    <a href="./">Home</a><a href="privacy.html">Privacy</a><a href="#" data-license>Licence</a><a href="#" data-repo>Source</a>
   </div>
   <p class="foot-legal">Still Here · a one-time purchase, not a subscription.</p>
 </footer>

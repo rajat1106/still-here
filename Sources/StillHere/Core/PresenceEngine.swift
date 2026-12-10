@@ -56,7 +56,6 @@ final class PresenceEngine: ObservableObject {
     let permissions: PermissionManager
     let conditions: SystemConditions
     let log: ActivityLog
-    let license: LicenseManager
 
     private let assertions = PowerAssertions()
     private var ticker: Timer?
@@ -70,29 +69,21 @@ final class PresenceEngine: ObservableObject {
     /// Tracks a nudge we posted but have not yet confirmed landed.
     private var idleAtLastNudge: TimeInterval?
 
-    /// Set by the app delegate. Checked on every path that could start a
-    /// session — the button, the schedule, and start-on-launch — so there is
-    /// no route that bypasses it.
-    var isLicensed: () -> Bool = { true }
-
     init(preferences: Preferences = .shared,
          permissions: PermissionManager = PermissionManager(),
          conditions: SystemConditions = SystemConditions(),
-         log: ActivityLog = ActivityLog(),
-         license: LicenseManager? = nil) {
+         log: ActivityLog = ActivityLog()) {
         self.preferences = preferences
         self.permissions = permissions
         self.conditions = conditions
         self.log = log
-        self.license = license ?? LicenseManager()
 
         // Re-publish so SwiftUI views observing the engine also update when a
         // nested model changes.
         for object in [preferences.objectWillChange.eraseToAnyPublisher(),
                        permissions.objectWillChange.eraseToAnyPublisher(),
                        conditions.objectWillChange.eraseToAnyPublisher(),
-                       log.objectWillChange.eraseToAnyPublisher(),
-                       self.license.objectWillChange.eraseToAnyPublisher()] {
+                       log.objectWillChange.eraseToAnyPublisher()] {
             object.receive(on: RunLoop.main)
                 .sink { [weak self] _ in self?.objectWillChange.send() }
                 .store(in: &bag)
@@ -105,10 +96,6 @@ final class PresenceEngine: ObservableObject {
     // MARK: Session control
 
     func start(duration: SessionDuration? = nil) {
-        guard isLicensed() else {
-            NotificationCenter.default.post(name: .stillHereNeedsLicense, object: nil)
-            return
-        }
         let chosen = duration ?? preferences.defaultDuration
         isRunning = true
         suppressScheduleUntilWindowEnds = false
@@ -299,7 +286,6 @@ final class PresenceEngine: ObservableObject {
                 self?.conditions.refresh()
                 self?.permissions.refresh()
                 self?.tick()
-                await self?.license.refreshIfDue()
             }
         }
     }
@@ -339,8 +325,3 @@ extension PresenceEngine {
     }
 }
 #endif
-
-extension Notification.Name {
-    /// Posted when something tried to start a session without a licence.
-    static let stillHereNeedsLicense = Notification.Name("StillHereNeedsLicense")
-}

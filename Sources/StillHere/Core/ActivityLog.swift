@@ -4,7 +4,7 @@ import Combine
 /// A rolling 30-day tally of how long Still Here held the dot green.
 ///
 /// Stored locally in `UserDefaults` and never transmitted anywhere — there is
-/// this log never leaves the Mac.
+/// no network code in this app.
 final class ActivityLog: ObservableObject {
     private static let storageKey = "dailyHeldSeconds"
     private static let retainedDays = 30

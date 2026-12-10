@@ -17,10 +17,8 @@
 <body>
 
 <div class="bar">
-  <a href="#pricing">
-    <strong>Launch offer · 50% off</strong> —
-    <span class="bar-price" data-price></span> once, normally
-    <s data-full-price></s>
+  <a href="#install">
+    <strong>Free and open source</strong> — clone it, build it, keep it.
   </a>
 </div>
 
@@ -34,9 +32,9 @@
     <a href="#how">How it works</a>
     <a href="#privacy">Privacy</a>
     <a href="#source">Source</a>
-    <a href="#pricing">Pricing</a>
+    <a href="#install">Install</a>
   </nav>
-  <a class="btn btn-sm" href="#pricing" data-checkout>Get it</a>
+  <a class="btn btn-sm" href="#install">Install</a>
 </header>
 
 <main id="top">
@@ -50,9 +48,9 @@
     assumes the worse one.
   </p>
   <div class="cta-row">
-    <a class="btn btn-lg" href="#pricing" data-checkout>
-      <span>Get it for <b data-price></b></span>
-      <small>Lifetime licence</small>
+    <a class="btn btn-lg" href="#install">
+      <span>Build it yourself</span>
+      <small>Free · MIT licensed · open source</small>
     </a>
     <div class="cta-note">
       <span data-notarized hidden>Signed and notarized by Apple</span>
@@ -200,7 +198,7 @@
   <div class="cards">
     <article class="card">
       <h3>No telemetry, ever</h3>
-      <p>No analytics, no crash reporting, no advertising SDKs, no account. The app phones home exactly once — to check your licence — and never again.</p>
+      <p>No analytics, no crash reporting, no advertising SDKs, no account. The binary links no networking framework at all — it could not phone home if it wanted to.</p>
     </article>
     <article class="card">
       <h3>It cannot read you</h3>
@@ -218,8 +216,9 @@
  <div class="wrap">
   <h2>Don't take my word for any of that.</h2>
   <p class="section-sub">
-    Still Here is open source. Every claim on this page is checkable against the
-    code before you spend anything — which is the entire reason it is open.
+    Every claim on this page is checkable against the code. That is the entire
+    reason it is open — an app that asks for Accessibility permission should
+    have to show its working.
   </p>
   <div class="cards">
     <article class="card">
@@ -229,42 +228,53 @@
     </article>
     <article class="card">
       <h3>Build it yourself</h3>
-      <p>Clone it and run one script. If you would rather spend an afternoon than <span data-price></span>, that is a completely legitimate choice.</p>
-      <a class="card-link" href="#" data-repo>The repository →</a>
+      <p>Clone it and run one script. No Xcode project to wrangle, no dependencies to install, nothing to sign up for.</p>
+      <a class="card-link" href="#install">How to build it →</a>
     </article>
     <article class="card">
-      <h3>So why pay?</h3>
-      <p>For a signed, notarized, ready-to-run build, automatic updates, and to keep the thing maintained. You are buying the convenience and the upkeep, not the secret.</p>
+      <h3>Change it</h3>
+      <p>MIT licensed. Fork it, rip out the parts you don't want, ship your own. The thresholds and the nudge styles are all in one file.</p>
+      <a class="card-link" href="#" data-repo>The repository →</a>
     </article>
   </div>
  </div>
 </section>
 
-<!-- ============ PRICING ============ -->
-<section id="pricing" class="pricing">
-  <h2>Pay once. Yours forever.</h2>
+<!-- ============ INSTALL ============ -->
+<section id="install" class="pricing">
+  <h2>Build it in under a minute.</h2>
+  <p class="section-sub" style="margin:14px auto 0">
+    You need macOS 13 or later and Apple's command line tools. Nothing else —
+    no Xcode, no package manager, no account.
+  </p>
 
-  <div class="price-card">
-    <div class="price-head">
-      <span class="price-now" data-price></span>
-      <span class="price-was">normally <s data-full-price></s></span>
-    </div>
-    <p class="price-kicker">Launch offer — 50% off</p>
+  <div class="install-card">
+    <ol class="steps">
+      <li>
+        <span class="step-label">Get the command line tools, if you haven't</span>
+        <code>xcode-select --install</code>
+      </li>
+      <li>
+        <span class="step-label">Clone and build</span>
+        <code data-clone>git clone … &amp;&amp; cd still-here &amp;&amp; ./Scripts/build_app.sh</code>
+      </li>
+      <li>
+        <span class="step-label">Move it into place</span>
+        <code>open build/</code>
+        <span class="step-note">then drag <strong>Still&nbsp;Here.app</strong> to Applications.</span>
+      </li>
+    </ol>
 
-    <ul class="price-list">
-      <li>A lifetime licence. No subscription, no renewal, no account.</li>
-      <li>Every future update to version 1.</li>
-      <li>Works on one Mac. Moving to a new one takes two clicks.</li>
-      <li>VAT and sales tax handled at checkout, wherever you are.</li>
-      <li>Doesn't work on your Mac? I'll fix it or refund you.</li>
-    </ul>
-
-    <a class="btn btn-lg btn-block" href="#" data-checkout>
-      <span>Get Still Here for <b data-price></b></span>
-    </a>
-    <p class="price-foot">
-      Already bought it? <a href="#faq-activate">Activating your licence</a>
+    <p class="install-note">
+      Because you built it on your own Mac, macOS doesn't quarantine it — there
+      is no "unidentified developer" warning to click past. It will ask for
+      Accessibility permission on first run, because that is what macOS requires
+      to register activity, and it cannot work without it.
     </p>
+
+    <a class="btn btn-lg btn-block" href="#" data-repo>
+      <span>Open the repository</span>
+    </a>
   </div>
 </section>
 
@@ -274,11 +284,13 @@
 
   <div class="faq">
     <details id="faq-activate">
-      <summary>How do I get the app after paying?</summary>
+      <summary>Why do I have to build it myself?</summary>
       <p>
-        Checkout hands you a download link straight away, and emails you the same
-        link along with your licence key. Open the app, paste the key, done.
-        Activating needs the internet once; after that it works offline.
+        Because shipping a download would mean paying Apple $99 a year to sign and
+        notarize it, and this is a free app. Building locally sidesteps that
+        entirely: macOS only challenges software that arrives from the internet,
+        so an app you compiled yourself just runs. The build takes well under a
+        minute.
       </p>
     </details>
     <details>
@@ -305,19 +317,20 @@
     <details>
       <summary>Can I use it on more than one Mac?</summary>
       <p>
-        One licence covers one Mac. If you replace your Mac, open Settings and
-        choose <em>Deactivate this Mac</em>, then paste the same key on the new
-        one. Lost or stolen machine, email me and I will free it up.
+        As many as you like. There is no licence, no key, and nothing checking up
+        on you. Build it on each Mac, or copy the built app across — though
+        rebuilding is cleaner, since macOS ties the Accessibility permission to
+        the exact build it granted.
       </p>
     </details>
     <details>
-      <summary>If it is open source, why am I paying?</summary>
+      <summary>How do I update it?</summary>
       <p>
-        You are paying for a build that is signed, notarized, and runs the moment
-        you double-click it, plus updates and someone to email when it breaks. The
-        source is there so you can verify what it does rather than trust me. If
-        you would rather compile it yourself, the instructions are in the
-        repository and that is genuinely fine.
+        <code>git pull</code> and run the build script again. One thing to expect:
+        macOS ties Accessibility permission to a build's exact signature, so after
+        rebuilding you may need to switch Still Here off and on again in
+        <em>System Settings → Privacy &amp; Security → Accessibility</em>. The app
+        tells you when this has happened rather than leaving you guessing.
       </p>
     </details>
     <details>
@@ -339,11 +352,11 @@
       </p>
     </details>
     <details>
-      <summary>What happens when version 2 comes out?</summary>
+      <summary>Is this going to start costing money later?</summary>
       <p>
-        Every version 1 update is included. If there is ever a version 2 big enough
-        to charge for, your licence keeps working on version 1 forever and you will
-        get an upgrade price, not full price.
+        The code is MIT licensed, which cannot be taken back. Whatever happens to
+        this project, the version you have keeps working and you keep the right to
+        use, change and share it.
       </p>
     </details>
   </div>
@@ -351,9 +364,9 @@
 
 <section class="closer">
   <h2>Stop losing arguments to a dot.</h2>
-  <a class="btn btn-lg" href="#" data-checkout>
-    <span>Get it for <b data-price></b></span>
-    <small>One-time · lifetime licence</small>
+  <a class="btn btn-lg" href="#install">
+    <span>Build it yourself</span>
+    <small>Free · MIT licensed · open source</small>
   </a>
 </section>
 
@@ -366,10 +379,10 @@
   </div>
   <div class="foot-links">
     <a href="#" data-repo>Source</a>
-    <a href="#pricing">Pricing</a>
+    <a href="#install">Install</a>
     <a href="#faq">FAQ</a>
-    <a href="privacy.html">Privacy</a><a href="terms.html#refunds">Refunds</a>
-    <a href="terms.html">Terms</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="#" data-license>Licence</a>
     <a href="#" data-mail>Email</a>
   </div>
   <p class="foot-legal">© 2026 Rajat Harne. Made because the dot was wrong.</p>

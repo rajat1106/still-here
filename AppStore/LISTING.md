@@ -92,7 +92,7 @@ Most apps in this category ask you to take their word for it. Still Here shows y
 
 NOTHING LEAVES YOUR MAC
 
-Still Here goes online once to check your licence, and about once a week after that. No analytics, no crash reporting, no account, nothing else.
+Still Here contains no networking code at all. It cannot phone home because there is nothing to phone home with.
 
 • It does not read your keystrokes.
 • It does not read your screen.

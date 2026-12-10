@@ -393,3 +393,41 @@ section { max-width: var(--w); margin: 0 auto; padding: 0 24px; }
   background: none; padding: 0; color: var(--live); font-weight: 600;
 }
 .keybox-note { font-size: 12.5px; color: var(--ink-3); margin: 0; }
+
+/* ---------- install steps ---------- */
+.install-card {
+  max-width: 620px; margin: 42px auto 0; text-align: left;
+  background: var(--surface); border: 1px solid rgba(56,224,138,.26);
+  border-radius: 22px; padding: 32px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.5), 0 0 70px rgba(56,224,138,.06) inset;
+}
+.steps { list-style: none; counter-reset: step; margin: 0 0 24px; }
+.steps li {
+  counter-increment: step;
+  position: relative; padding-left: 38px; margin-bottom: 22px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 1px;
+  width: 24px; height: 24px; border-radius: 50%;
+  background: rgba(56,224,138,.14); color: var(--live);
+  border: 1px solid rgba(56,224,138,.3);
+  font-size: 12px; font-weight: 700;
+  display: grid; place-items: center;
+}
+.step-label {
+  display: block; font-size: 13px; color: var(--ink-3);
+  margin-bottom: 7px; font-weight: 600;
+}
+.steps code {
+  display: block; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 9px;
+  padding: 11px 13px; font-size: 13px; color: var(--live);
+  white-space: pre-wrap; word-break: break-word; line-height: 1.7;
+}
+.step-note { display: block; margin-top: 8px; font-size: 13.5px; color: var(--ink-2); }
+.step-note strong { color: var(--ink); }
+.install-note {
+  font-size: 14px; color: var(--ink-2);
+  border-top: 1px solid var(--line); padding-top: 20px; margin-bottom: 24px;
+}

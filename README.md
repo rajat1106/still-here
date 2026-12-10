@@ -9,6 +9,49 @@ conclusion. Still Here keeps macOS reading as in-use until you say otherwise.
 
 ![The app](AppStore/screenshots/01-hero.png)
 
+## Install
+
+Free and MIT licensed. You build it yourself, which takes under a minute and
+means macOS won't treat it as untrusted software from the internet.
+
+You need **macOS 13 or later** and Apple's command line tools. No Xcode, no
+package manager, no account.
+
+```bash
+xcode-select --install   # skip if you already have them
+```
+
+```bash
+git clone https://github.com/rajat1106/still-here.git
+cd still-here
+./Scripts/build_app.sh
+```
+
+Then move it into place:
+
+```bash
+open build/
+```
+
+Drag **Still Here.app** to your Applications folder and launch it. It lives in
+the menu bar — there is no Dock icon.
+
+On first run it asks for **Accessibility** permission. macOS requires that for
+any app to register activity, and two of the three modes cannot work without it.
+The third, *Awake Only*, needs no permissions at all.
+
+### Updating
+
+```bash
+git pull && ./Scripts/build_app.sh
+```
+
+macOS ties the Accessibility grant to a build's exact signature, so after
+rebuilding you may need to switch Still Here off and on again in **System
+Settings → Privacy & Security → Accessibility**. The app detects this and tells
+you rather than silently doing nothing. `./Scripts/reset_permission.sh` clears
+the stale grant if the toggle alone doesn't fix it.
+
 ## How it works
 
 Team chat software decides you are away by reading one number from macOS: how
@@ -84,11 +127,12 @@ and let it prompt again:
 ./Scripts/reset_permission.sh
 ```
 
-Development builds are signed ad-hoc, and an ad-hoc signature's hash changes on
-every rebuild. macOS ties the Accessibility grant to that hash, so the old entry
-stays visible in System Settings with its switch on while no longer applying to
-the new binary. Shipping builds carry a stable Developer ID or App Store
-identity, so this only affects local development.
+Builds are signed ad-hoc, and an ad-hoc signature's hash changes on every
+rebuild. macOS ties the Accessibility grant to that hash, so the old entry stays
+visible in System Settings with its switch on while no longer applying to the
+new binary. Signing with a paid Developer ID certificate would give a stable
+identity across rebuilds and avoid this, which is the one real cost of not
+paying Apple.
 
 Regenerate the Xcode project after adding or removing a source file:
 
@@ -96,27 +140,27 @@ Regenerate the Xcode project after adding or removing a source file:
 python3 Scripts/generate_xcodeproj.py
 ```
 
-## Shipping
+## If you ever want to ship a binary
 
-See [AppStore/SUBMISSION.md](AppStore/SUBMISSION.md). The short version: install
-Xcode, open `Xcode/Still Here.xcodeproj`, set your team, Archive, upload. The
-listing copy, review notes and privacy answers are all written and sitting in
-`AppStore/`.
+Not the plan — this is a build-it-yourself project — but the groundwork exists.
+Distributing a download means paying Apple $99/year, because macOS quarantines
+anything that arrives from the internet and will refuse to open it unsigned.
 
-Read [AppStore/REVIEW-NOTES.md](AppStore/REVIEW-NOTES.md) before submitting — it
-covers the one judgement call a reviewer could make against this app and what
-is already built in to answer it.
+`AppStore/` still holds a complete submission kit from when that was the plan:
+listing copy, review notes, privacy answers and screenshots. See
+[AppStore/SUBMISSION.md](AppStore/SUBMISSION.md).
 
 ## Privacy
 
-The only thing this app ever sends is your licence key, once when you activate
-and roughly once a week after that, to Dodo Payments' licence endpoint. There is
-no analytics, no crash reporting, no account, and no telemetry of any kind.
-
-Apart from that, it reads how many seconds ago you last
+There is no networking code in this app. It reads how many seconds ago you last
 touched an input device, your battery level, and whether your screen is locked.
 It stores a per-day second count on your Mac for 30 days. That is everything.
 
+## Licence
+
+MIT — see [LICENSE](LICENSE). Use it, change it, ship your own version.
+
 ## Requirements
 
-macOS 13 Ventura or later. The shipping build is universal (Apple silicon and Intel).
+macOS 13 Ventura or later, Apple silicon or Intel. `build_app.sh` builds for
+your own architecture; pass `--universal` if you have full Xcode installed.
