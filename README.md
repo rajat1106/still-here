@@ -14,12 +14,25 @@ conclusion. Still Here keeps macOS reading as in-use until you say otherwise.
 Free and MIT licensed. You build it yourself, which takes under a minute and
 means macOS won't treat it as untrusted software from the internet.
 
-You need **macOS 13 or later** and Apple's command line tools. No Xcode, no
-package manager, no account.
+You need **macOS 13 or later** and Apple's Command Line Tools. That is not
+Xcode — it is about 1 GB of compiler and git, with no IDE. The command that
+installs it is confusingly named after Xcode, but Xcode itself is not required
+and is never invoked.
+
+Check whether you already have them:
 
 ```bash
-xcode-select --install   # skip if you already have them
+xcode-select -p
 ```
+
+If that prints a path, you're set. If it errors:
+
+```bash
+xcode-select --install
+```
+
+Everything after this is terminal-only. The build runs `swift build`; it never
+calls `xcodebuild`.
 
 ```bash
 git clone https://github.com/rajat1106/still-here.git
