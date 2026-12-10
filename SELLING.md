@@ -55,8 +55,10 @@ These are the things that are **not** done yet:
 - [ ] Publish the `.dmg` as a GitHub release and point `downloadUrl` at it.
 - [ ] Put the real product id in `checkoutUrl`.
 - [ ] Buy the domain and set `supportEmail` to an address you actually read.
-- [ ] Decide the refund window. `web/terms.html` currently promises **14 days,
-      no questions asked** — change it there if you want something tighter.
+- [ ] Set the same refund policy in the Dodo dashboard that `web/terms.html`
+      states: **fix-or-refund if it doesn't work, no change-of-mind refunds**.
+      Dodo is merchant of record, so their policy is what actually binds — if
+      the two disagree, the terms page is the one that's wrong.
 
 ## Testing the licence flow
 
